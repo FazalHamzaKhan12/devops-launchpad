@@ -1,0 +1,88 @@
+/* DevOps Launchpad custom styles */
+
+:root {
+    --dl-navy: #0f172a;
+    --dl-slate: #1e293b;
+    --dl-accent: #38bdf8;
+    --dl-border: #e2e8f0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    background-color: #ffffff;
+}
+
+.site-navbar {
+    background-color: var(--dl-navy);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.hero-section,
+.page-header {
+    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.18), transparent 45%),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.hero-badge {
+    background-color: rgba(56, 189, 248, 0.15);
+    color: var(--dl-accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-weight: 600;
+}
+
+.hero-lead {
+    color: #cbd5e1;
+    max-width: 660px;
+}
+
+.hero-status-card {
+    background-color: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    backdrop-filter: blur(8px);
+}
+
+.section-subtitle {
+    max-width: 620px;
+}
+
+.tracking-wide {
+    letter-spacing: 0.08em;
+}
+
+.tech-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.75rem rgba(15, 23, 42, 0.08) !important;
+}
+
+.tech-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 1.35rem;
+    background-color: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+    flex-shrink: 0;
+}
+
+.info-tile {
+    background-color: #f8fafc;
+    border: 1px solid var(--dl-border);
+}
+
+.health-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #198754;
+    display: inline-block;
+    box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.18);
+}
+
+.site-footer {
+    background-color: var(--dl-navy);
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
