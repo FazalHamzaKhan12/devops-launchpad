@@ -1,10 +1,10 @@
 services:
-  api:
-    container_name: task-manager-api
-    # Locally, `docker compose up --build` builds this image.
-    # On EC2, set IMAGE_NAME=ghcr.io/<owner>/<repo>:<tag> in .env and run:
-    #   docker compose pull && docker compose up -d --no-build
-    image: ${IMAGE_NAME:-task-manager-api:local}
+  web:
+    container_name: devops-launchpad
+    # Locally: `docker compose up --build` builds and tags devops-launchpad:local
+    # On EC2:  set IMAGE_NAME=ghcr.io/<your-github-username>/devops-launchpad:latest in .env
+    #          and run `docker compose pull && docker compose up -d --no-build`
+    image: ${IMAGE_NAME:-devops-launchpad:local}
     build:
       context: .
       dockerfile: Dockerfile
@@ -12,8 +12,6 @@ services:
       - .env
     ports:
       - "${HOST_PORT:-8000}:${PORT:-8000}"
-    volumes:
-      - task_data:/app/data
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -29,6 +27,3 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
-
-volumes:
-  task_data:

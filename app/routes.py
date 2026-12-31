@@ -46,8 +46,7 @@ DEVOPS_TECHNOLOGIES = [
         "category": "Cloud Platform",
         "icon": "bi-cloud-fill",
         "description": (
-            "EC2 compute instances, security groups, networking basics, and reliable "
-            "cloud hosting."
+            "EC2 compute instances, security groups, networking basics, and reliable cloud hosting."
         ),
     },
     {

@@ -17,11 +17,6 @@ env/
 .coverage
 htmlcov/
 
-# Local SQLite data
-data/
-*.db
-*.sqlite3
-
 # Editor & OS files
 .vscode/
 .idea/

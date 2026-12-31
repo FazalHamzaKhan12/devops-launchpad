@@ -1,7 +1,7 @@
 [project]
-name = "task-manager-api"
+name = "devops-launchpad"
 version = "1.0.0"
-description = "Production-style Task Manager REST API built with FastAPI and Docker"
+description = "Hands-on DevOps learning Flask website for Docker and AWS EC2 deployment"
 requires-python = ">=3.12"
 
 [tool.ruff]
@@ -13,7 +13,7 @@ select = [
     "E",   # pycodestyle errors
     "W",   # pycodestyle warnings
     "F",   # pyflakes
-    "I",   # isort (import sorting)
+    "I",   # isort
     "B",   # flake8-bugbear
     "UP",  # pyupgrade
     "SIM", # flake8-simplify

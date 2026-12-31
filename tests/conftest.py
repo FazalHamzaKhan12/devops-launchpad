@@ -1,26 +1,24 @@
-"""Shared pytest fixtures for API tests."""
+"""Shared pytest fixtures for DevOps Launchpad."""
 
 from collections.abc import Iterator
-from pathlib import Path
 
-from fastapi.testclient import TestClient
+from flask.testing import FlaskClient
 import pytest
 
-from app.config import Settings
-from app.main import create_app
+from app import create_app
 
 
 @pytest.fixture
-def client(tmp_path: Path) -> Iterator[TestClient]:
-    """Provide a TestClient backed by an isolated temporary SQLite database."""
-    test_db = tmp_path / "test_tasks.db"
-    settings = Settings(
-        app_name="Task Manager API Test",
-        app_env="test",
-        app_version="1.0.0-test",
-        log_level="warning",
-        database_path=str(test_db),
+def client() -> Iterator[FlaskClient]:
+    """Provide a Flask test client with deterministic test configuration."""
+    app = create_app(
+        config_override={
+            "TESTING": True,
+            "APP_NAME": "DevOps Launchpad",
+            "APP_VERSION": "1.0.0-test",
+            "APP_ENV": "test",
+            "DEPLOYMENT_STATUS": "Testing",
+        }
     )
-    app = create_app(settings=settings)
-    with TestClient(app) as test_client:
+    with app.test_client() as test_client:
         yield test_client

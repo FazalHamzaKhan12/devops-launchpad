@@ -1,1 +1,1 @@
-"""Test suite for the Task Manager API."""
+"""Test suite for DevOps Launchpad."""

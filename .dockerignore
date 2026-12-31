@@ -9,9 +9,9 @@ __pycache__
 .pytest_cache
 .ruff_cache
 tests
-data
-*.db
 README.md
-docker-compose.yml
 Dockerfile
+docker-compose.yml
 .dockerignore
+pyproject.toml
+requirements-dev.txt
