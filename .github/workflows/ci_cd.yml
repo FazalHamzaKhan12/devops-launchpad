@@ -3,9 +3,17 @@ name: CI-CD-Full-DEPLOYMENT
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
+permissions:
+  contents: read
+
+env:
+  REGISTER_NAME: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
 jobs:
-  testing:
+  python-test:
     runs-on: ubuntu-latest
     steps:
       - name: Code Checkout
@@ -31,3 +39,29 @@ jobs:
       - name: Python Testing
         run: |
           pytest
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [python-test]
+    permissions:
+      packages: write
+    steps:
+      - name: Code Checkout
+        uses: actions/checkout@v4
+
+      - name: GHCR Login Setup
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTER_NAME }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - run: |
+          echo "IMAGE_NAME=${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
+      - name: Build & Push Docker image
+        if: github.event_name == 'push'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{env.REGISTER_NAME}}/${{env.IMAGE_NAME}}:latest
