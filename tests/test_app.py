@@ -36,6 +36,15 @@ def test_health_endpoint_returns_expected_json(client: FlaskClient) -> None:
     }
 
 
+def test_pipeline_api_returns_expected_stages(client: FlaskClient) -> None:
+    response = client.get("/api/pipeline")
+    assert response.status_code == 200
+    assert response.is_json
+    data = response.get_json()
+    assert data["workflow"] == "CI-CD-Full-DEPLOYMENT"
+    assert len(data["stages"]) == 4
+
+
 def test_invalid_route_returns_404(client: FlaskClient) -> None:
     response = client.get("/this-route-does-not-exist")
     assert response.status_code == 404

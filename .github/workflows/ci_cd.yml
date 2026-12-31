@@ -70,9 +70,6 @@ jobs:
     needs: [build-push]
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
       - name: Connect to EC2 via SSH and Deploy
         uses: appleboy/ssh-action@v1
         with:

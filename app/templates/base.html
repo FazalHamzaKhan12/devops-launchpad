@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,11 +17,18 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="d-flex flex-column min-vh-100">
+    <!-- Automated CI/CD Release Announcement Ribbon -->
+    <div class="release-ribbon py-2 text-center fw-semibold px-3">
+        <i class="bi bi-broadcast me-2"></i>
+        v2.0 Cyber Command Center — Deployed Automatically via GitHub Actions &rarr; GHCR &rarr; AWS EC2!
+    </div>
+
     <nav class="navbar navbar-expand-lg navbar-dark site-navbar sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ url_for('main.home') }}">
-                <i class="bi bi-rocket-takeoff-fill text-info"></i>
+                <i class="bi bi-rocket-takeoff-fill brand-glow"></i>
                 <span>{{ config.APP_NAME }}</span>
+                <span class="badge rounded-pill version-pill ms-1">v{{ config.APP_VERSION }}</span>
             </a>
             <button
                 class="navbar-toggler"
@@ -42,6 +49,11 @@
                             href="{{ url_for('main.home') }}"
                         >
                             Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('main.home') }}#pipeline">
+                            CI/CD Pipeline
                         </a>
                     </li>
                     <li class="nav-item">
@@ -80,11 +92,12 @@
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
             <div class="small text-secondary">
                 <strong class="text-light">{{ config.APP_NAME }}</strong> &middot;
-                Hands-on DevOps &amp; Cloud Deployment Learning Project
+                Automated CI/CD Cloud Engineering Lab
             </div>
             <div class="small text-secondary">
-                Version <span class="text-info fw-semibold">v{{ config.APP_VERSION }}</span> &middot;
-                Env: <span class="text-light">{{ config.APP_ENV }}</span>
+                Version <span class="text-emerald fw-semibold">v{{ config.APP_VERSION }}</span> &middot;
+                Env: <span class="text-light">{{ config.APP_ENV }}</span> &middot;
+                <a href="{{ url_for('main.pipeline_api') }}" class="text-info text-decoration-none">/api/pipeline</a>
             </div>
         </div>
     </footer>
@@ -94,5 +107,6 @@
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"
     ></script>
+    {% block scripts %}{% endblock %}
 </body>
 </html>

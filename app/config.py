@@ -11,7 +11,7 @@ class Config:
     """Application settings loaded from environment variables with safe defaults."""
 
     APP_NAME: str = os.getenv("APP_NAME", "DevOps Launchpad")
-    APP_VERSION: str = os.getenv("APP_VERSION", "1.0.0")
+    APP_VERSION: str = os.getenv("APP_VERSION", "2.0.0")
     APP_ENV: str = os.getenv("APP_ENV", "development")
     DEPLOYMENT_STATUS: str = os.getenv("DEPLOYMENT_STATUS", "Running Locally")
     HOST: str = os.getenv("HOST", "0.0.0.0")
