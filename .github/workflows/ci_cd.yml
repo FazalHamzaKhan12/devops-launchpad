@@ -39,7 +39,7 @@ jobs:
       - name: Python Testing
         run: |
           pytest
-  deploy:
+  build-push:
     runs-on: ubuntu-latest
     needs: [python-test]
     permissions:
@@ -65,3 +65,22 @@ jobs:
           context: .
           push: true
           tags: ${{env.REGISTER_NAME}}/${{env.IMAGE_NAME}}:latest
+
+  deploy-to-ec2:
+    needs: [build-push]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Connect to EC2 via SSH and Deploy
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
+          script: |
+            whoami
+            hostname
+            docker --version
