@@ -1,6 +1,24 @@
 # DevOps Launchpad
 
-**DevOps Launchpad** is a hands-on DevOps learning project built with Python and Flask. It serves as a clean, responsive developer portfolio and deployment dashboard designed to be containerized with Docker and later deployed automatically to an AWS EC2 Ubuntu server using GitHub Actions and GitHub Container Registry (GHCR).
+**DevOps Launchpad** is a hands-on DevOps learning project built with Python and Flask. It serves as a clean, responsive developer portfolio and deployment dashboard designed to be containerized with Docker and deployed to an AWS EC2 Ubuntu server using GitHub Actions and GitHub Container Registry (GHCR).
+
+---
+
+## Application Preview
+
+![DevOps Launchpad Web Interface](docs/app-screenshot.jpg)
+
+---
+
+## CI/CD Architecture
+
+![DevOps Launchpad End-to-End CI/CD Architecture](docs/ci-cd-architecture.jpg)
+
+When code is pushed to `main`, GitHub Actions runs three sequential jobs controlled by `needs`:
+
+1. **`python-test` (CI):** Checks out the repository, sets up Python 3.12, installs dependencies, runs `ruff check .` and `ruff format --check .`, and executes `pytest`.
+2. **`build-push` (Build & Publish):** Runs after `python-test` passes, authenticates to GHCR with `GITHUB_TOKEN`, builds the Docker image, and pushes both `:latest` and commit-SHA tags to GHCR on push events.
+3. **`deploy-setup` (CD):** Runs on push events after `build-push` succeeds, connects to the Ubuntu EC2 server over SSH using GitHub repository secrets, navigates to `/home/ubuntu/devops-launchpad`, pulls the published image from GHCR (`docker compose pull`), and starts the container with `docker compose up -d --no-build`.
 
 ---
 
