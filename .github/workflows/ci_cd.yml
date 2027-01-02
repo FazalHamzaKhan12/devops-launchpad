@@ -59,7 +59,7 @@ jobs:
 
       - name: Set Up Image Name
         run: |
-          echo "IMAGE_NAME=${ github.repository,,}" >> $GITHUB_ENV
+          echo "IMAGE_NAME=${github.repository,,}" >> $GITHUB_ENV
 
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v6
