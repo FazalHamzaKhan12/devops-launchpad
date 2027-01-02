@@ -82,6 +82,7 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
           script: |
+            cd /home/ubuntu/devops-launchpad
             docker compose pull
             docker compose up -d
             docker compose up -d --build
