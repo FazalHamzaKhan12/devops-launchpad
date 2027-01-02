@@ -67,4 +67,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ env.REGISTER_NAME }}/${{ env.IMAGE_NAME }}:latest
+          tags: ${{ env.REGISTER_NAME }}/${{ env.IMAGE_NAME }}-:latest
